@@ -10,6 +10,8 @@ from local_mqtt_config import BROKER, MQTT_USER, MQTT_PASSWORD
 from wifi_config import WIFI_SSID, WIFI_PASSWORD
 
 TOPIC = b"D1546688/aita/esp32/focus_guard/air"
+COMMAND = b"D1546688/aita/esp32/focus_guard/timer/set"
+command_handler = None
 wifi = network.WLAN(network.STA_IF)
 client = None
 retry_at = time.ticks_ms()
@@ -38,7 +40,14 @@ def publish(topic, reading):
             client = MQTTClient(b"air-" + binascii.hexlify(unique_id()), BROKER,
                                 port=1883, user=MQTT_USER.encode(),
                                 password=MQTT_PASSWORD.encode(), keepalive=30)
+            if command_handler:
+                client.set_callback(command_handler)
             client.connect()
+            if command_handler:
+                client.subscribe(COMMAND)
+                print("已訂閱番茄鐘控制", COMMAND)
+        if command_handler:
+            client.check_msg()
         client.publish(topic, json.dumps(reading).encode())
     except OSError as error:
         close_client()
