@@ -30,7 +30,9 @@ flowchart LR
  C --> D[每日 CO₂ 統計]
 ```
 
-實機爆炸圖與各模組供電電壓待依成品補齊。
+![圖 3-1 裝置設備爆炸圖](docs/assets/exploded.png)
+
+[接線與供電規劃](docs/hardware.md)。圖面依目前程式繪製，固定件與模組供電仍待實物確認。
 
 ## MQTT Topic 規劃表
 
@@ -71,3 +73,12 @@ flowchart LR
 ## 參考資料與 AI 使用聲明
 
 依據《115-1 基礎程式設計（一）期末專題》第 3、4 節、課堂範例與原有 ESP32 程式。電腦端採用 Eclipse Paho MQTT、Python csv 與 pathlib。使用 OpenAI Codex 協助撰寫電腦端、測試、整理流程與文件。本人實際修改及實機驗證內容待完成後補充。
+
+
+## 簡報與影片準備
+
+- [17 頁簡報 PDF 草稿](slides/final_project_draft.pdf)與[簡報大綱](slides/outline.md)，含逐頁口述提示。
+- [8 分鐘影片大綱與分鏡](video/outline.md)。
+- [Python 測試紀錄](docs/tests.md)。
+
+本次作者資料為 D1546688 薄淇勻，班級待補。簡報中既有 Dashboard 截圖仍顯示等待資料，須於實機聯測後更新。
