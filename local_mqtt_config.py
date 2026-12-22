@@ -1,3 +1,0 @@
-BROKER = "172.20.10.3"
-MQTT_USER = "focusguard"
-MQTT_PASSWORD = "80af034c27ae8572d12c47b2"

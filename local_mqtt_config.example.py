@@ -1,0 +1,3 @@
+BROKER = ""
+MQTT_USER = ""
+MQTT_PASSWORD = ""
