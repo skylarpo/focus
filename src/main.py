@@ -7,6 +7,7 @@ from storage import DATA, find_files, read_co2, save_reading
 
 TOPIC = "D1546688/aita/esp32/focus_guard/air"
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 
 def on_connect(client, userdata, flags, reason_code, properties):
@@ -40,7 +41,6 @@ def on_message(client, userdata, message):
 def receive():
     """讀取本機設定並持續接收，沒有設定時仍能查歷史資料。"""
     try:
-        sys.path.append(str(ROOT))
         from local_mqtt_config import BROKER, MQTT_USER, MQTT_PASSWORD
         if not all(isinstance(x, str) and x.strip() for x in (BROKER, MQTT_USER, MQTT_PASSWORD)):
             print("請填寫本機 MQTT 設定")
@@ -57,7 +57,7 @@ def receive():
             client.disconnect()
     except KeyboardInterrupt:
         print("停止接收")
-    except (ImportError, SyntaxError, NameError, OSError, ValueError, mqtt.MQTTException) as error:
+    except (ImportError, SyntaxError, NameError, OSError, ValueError) as error:
         print("請檢查 local_mqtt_config.py 和 Broker", error)
 
 
