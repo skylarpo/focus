@@ -108,7 +108,7 @@
     "id": "5312f64274391452",
     "type": "mqtt-broker",
     "name": "focusguard",
-    "broker": "127.0.0.1",
+    "broker": "localhost",
     "port": 1883,
     "clientid": "",
     "autoConnect": true,
