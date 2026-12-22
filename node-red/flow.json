@@ -1,0 +1,906 @@
+[
+  {
+    "id": "1195c39fdefb912d",
+    "type": "tab",
+    "label": "FocusGuard",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "60a29763ebee989e",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": true,
+        "reset": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Node-RED Dashboard",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "5312f64274391452",
+    "type": "mqtt-broker",
+    "name": "focusguard",
+    "broker": "127.0.0.1",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "b9ccb62d482b8378",
+    "type": "ui_tab",
+    "name": "FocusGuard",
+    "icon": "dashboard",
+    "order": 2,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "12aaaa6656653326",
+    "type": "ui_group",
+    "name": "Environment Monitoring",
+    "tab": "b9ccb62d482b8378",
+    "order": 1,
+    "disp": true,
+    "width": 12,
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "e0a5e5f1d9444cac",
+    "type": "ui_group",
+    "name": "Posture Monitoring",
+    "tab": "b9ccb62d482b8378",
+    "order": 3,
+    "disp": true,
+    "width": 6,
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "3cb21f645506faa3",
+    "type": "ui_group",
+    "name": "Focus Timer",
+    "tab": "b9ccb62d482b8378",
+    "order": 4,
+    "disp": true,
+    "width": 6,
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "da0ca634a53bd461",
+    "type": "mqtt in",
+    "z": "1195c39fdefb912d",
+    "name": "",
+    "topic": "D1546688/aita/esp32/focus_guard/air",
+    "qos": "2",
+    "datatype": "json",
+    "broker": "5312f64274391452",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 210,
+    "y": 180,
+    "wires": [
+      [
+        "b7b03c834e332044",
+        "d4efd74ac78b5326",
+        "da4da7ab79bc06cd",
+        "97f7af205cdeca64",
+        "2e39a15f54706a67",
+        "0220afdfb6304614"
+      ]
+    ]
+  },
+  {
+    "id": "b7b03c834e332044",
+    "type": "debug",
+    "z": "1195c39fdefb912d",
+    "name": "debug 3",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 480,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "a56882e399674109",
+    "type": "mqtt in",
+    "z": "1195c39fdefb912d",
+    "name": "",
+    "topic": "D1546688/aita/esp32/focus_guard/posture",
+    "qos": "2",
+    "datatype": "json",
+    "broker": "5312f64274391452",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 200,
+    "y": 680,
+    "wires": [
+      [
+        "ff5b21ed8d4e6f8b",
+        "f8c9ff603c8a96e3",
+        "c4742aa86dda4773",
+        "ecfdb84d1e73b383"
+      ]
+    ]
+  },
+  {
+    "id": "ff5b21ed8d4e6f8b",
+    "type": "debug",
+    "z": "1195c39fdefb912d",
+    "name": "debug 4",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 480,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "ed825d06535182f2",
+    "type": "mqtt in",
+    "z": "1195c39fdefb912d",
+    "name": "",
+    "topic": "D1546688/aita/esp32/focus_guard/timer",
+    "qos": "2",
+    "datatype": "json",
+    "broker": "5312f64274391452",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 200,
+    "y": 920,
+    "wires": [
+      [
+        "b9c24c25ccfb31e1",
+        "90edc5502020798f"
+      ]
+    ]
+  },
+  {
+    "id": "b9c24c25ccfb31e1",
+    "type": "debug",
+    "z": "1195c39fdefb912d",
+    "name": "debug 5",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 500,
+    "y": 860,
+    "wires": []
+  },
+  {
+    "id": "15feff6e85974da4",
+    "type": "mqtt out",
+    "z": "1195c39fdefb912d",
+    "name": "Focus Timer Control",
+    "topic": "D1546688/aita/esp32/focus_guard/timer/set",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "5312f64274391452",
+    "x": 530,
+    "y": 1060,
+    "wires": []
+  },
+  {
+    "id": "d4efd74ac78b5326",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "12aaaa6656653326",
+    "order": 4,
+    "width": 12,
+    "height": 1,
+    "name": "",
+    "label": "CO₂ Concentration",
+    "format": "{{msg.payload.co2_ppm}} ppm",
+    "layout": "col-center",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 510,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "da4da7ab79bc06cd",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "f0c0500000000001",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Ventilation Status",
+    "format": "{{({\"正常\": \"Normal\", \"需要通風\": \"Ventilation needed\", \"無法判斷\": \"No reading\", \"未靠近\": \"Not close\", \"疑似趴睡\": \"Possible desk nap\", \"靠近中\": \"Close to sensor\"})[msg.payload.status] || \"Waiting for data\"}}",
+    "layout": "col-center",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 510,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "f8c9ff603c8a96e3",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "e0a5e5f1d9444cac",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Distance",
+    "format": "{{msg.payload.distance_cm}} cm",
+    "layout": "col-center",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 480,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "c4742aa86dda4773",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "e0a5e5f1d9444cac",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "",
+    "label": "Posture Status",
+    "format": "{{({\"正常\": \"Normal\", \"需要通風\": \"Ventilation needed\", \"無法判斷\": \"No reading\", \"未靠近\": \"Not close\", \"疑似趴睡\": \"Possible desk nap\", \"靠近中\": \"Close to sensor\"})[msg.payload.status] || \"Waiting for data\"}}",
+    "layout": "col-center",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 500,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "90edc5502020798f",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "3cb21f645506faa3",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "name": "",
+    "label": "Focus Timer",
+    "format": "Round {{msg.payload.round}} | {{({\"專注\": \"Focus\", \"短休息\": \"Short break\", \"長休息\": \"Long break\", \"專注（暫停）\": \"Focus (paused)\", \"短休息（暫停）\": \"Short break (paused)\", \"長休息（暫停）\": \"Long break (paused)\"})[msg.payload.phase] || \"Waiting for data\"}} | {{msg.payload.remaining}}",
+    "layout": "col-center",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 510,
+    "y": 1000,
+    "wires": []
+  },
+  {
+    "id": "36905768df6c084e",
+    "type": "ui_button",
+    "z": "1195c39fdefb912d",
+    "name": "Pause",
+    "group": "3cb21f645506faa3",
+    "order": 2,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Pause",
+    "payload": "pause",
+    "payloadType": "str",
+    "topic": "",
+    "x": 230,
+    "y": 1040,
+    "wires": [
+      [
+        "15feff6e85974da4"
+      ]
+    ]
+  },
+  {
+    "id": "8d94f8d58d25beb8",
+    "type": "ui_button",
+    "z": "1195c39fdefb912d",
+    "name": "Resume",
+    "group": "3cb21f645506faa3",
+    "order": 3,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "label": "Resume",
+    "payload": "resume",
+    "payloadType": "str",
+    "topic": "",
+    "x": 240,
+    "y": 1120,
+    "wires": [
+      [
+        "15feff6e85974da4"
+      ]
+    ]
+  },
+  {
+    "id": "179b476a4916a4aa",
+    "type": "function",
+    "z": "1195c39fdefb912d",
+    "name": "Air Quality Check",
+    "func": "let co2 = Number(msg.payload);\n\nif (co2 < 800) {\n    msg.payload = \"Good Air Quality\";\n    msg.color = \"#16a34a\";\n}\nelse if (co2 < 1000) {\n    msg.payload = \"Moderate Air Quality\";\n    msg.color = \"#d97706\";\n}\nelse {\n    msg.payload = \"Ventilation Required\";\n    msg.color = \"#dc2626\";\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 180,
+    "wires": [
+      [
+        "d3896b4eb42883b7",
+        "a79a8715742d1909",
+        "77d5414565e73a72"
+      ]
+    ]
+  },
+  {
+    "id": "d3896b4eb42883b7",
+    "type": "ui_text",
+    "z": "1195c39fdefb912d",
+    "group": "f0c0500000000001",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Air Quality Status",
+    "label": "Air Quality Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#000000",
+    "x": 990,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "a79a8715742d1909",
+    "type": "debug",
+    "z": "1195c39fdefb912d",
+    "name": "debug 6",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 960,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "3ebf4e325c002fb1",
+    "type": "ui_gauge",
+    "z": "1195c39fdefb912d",
+    "name": "CO2 Gauge",
+    "group": "12aaaa6656653326",
+    "order": 1,
+    "width": 4,
+    "height": 4,
+    "gtype": "gage",
+    "title": "CO₂ Concentration",
+    "label": "ppm",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "2000",
+    "colors": [
+      "#b1dd8c",
+      "#fff995",
+      "#ff8c82"
+    ],
+    "seg1": "800",
+    "seg2": "1000",
+    "diff": false,
+    "className": "",
+    "x": 730,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "97f7af205cdeca64",
+    "type": "function",
+    "z": "1195c39fdefb912d",
+    "name": "Extract CO2",
+    "func": "msg.payload = msg.payload.co2_ppm;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 490,
+    "y": 200,
+    "wires": [
+      [
+        "3ebf4e325c002fb1",
+        "179b476a4916a4aa",
+        "24bffccb3a5e430e"
+      ]
+    ]
+  },
+  {
+    "id": "2e39a15f54706a67",
+    "type": "function",
+    "z": "1195c39fdefb912d",
+    "name": "Extract Temperature",
+    "func": "msg.payload = msg.payload.temperature_c;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 520,
+    "y": 320,
+    "wires": [
+      [
+        "ca388c61a452acc4",
+        "3dffd069b44f0c16"
+      ]
+    ]
+  },
+  {
+    "id": "ca388c61a452acc4",
+    "type": "ui_gauge",
+    "z": "1195c39fdefb912d",
+    "name": "Temperature Gauge",
+    "group": "12aaaa6656653326",
+    "order": 2,
+    "width": 4,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Temperature",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "50",
+    "colors": [
+      "#53d5fd",
+      "#b1dd8c",
+      "#ff8c82"
+    ],
+    "seg1": "20",
+    "seg2": "28",
+    "diff": false,
+    "className": "",
+    "x": 770,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "0220afdfb6304614",
+    "type": "function",
+    "z": "1195c39fdefb912d",
+    "name": "Extract Humidity",
+    "func": "msg.payload = msg.payload.humidity_pct;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 400,
+    "wires": [
+      [
+        "da33888c32fd9082",
+        "a06cf07c5a090090"
+      ]
+    ]
+  },
+  {
+    "id": "da33888c32fd9082",
+    "type": "ui_gauge",
+    "z": "1195c39fdefb912d",
+    "name": "Humidity Gauge",
+    "group": "12aaaa6656653326",
+    "order": 3,
+    "width": 4,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Humidity",
+    "label": "%",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "100",
+    "colors": [
+      "#ffa57d",
+      "#b1dd8c",
+      "#53d5fd"
+    ],
+    "seg1": "40",
+    "seg2": "60",
+    "diff": false,
+    "className": "",
+    "x": 760,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "24bffccb3a5e430e",
+    "type": "ui_chart",
+    "z": "1195c39fdefb912d",
+    "name": "CO2 History Chart",
+    "group": "f0c0500000000002",
+    "order": 1,
+    "width": 12,
+    "height": 4,
+    "label": "CO2 History",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "2000",
+    "removeOlder": "30",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 750,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3dffd069b44f0c16",
+    "type": "ui_chart",
+    "z": "1195c39fdefb912d",
+    "name": "Temperature History",
+    "group": "f0c0500000000002",
+    "order": 2,
+    "width": 12,
+    "height": 4,
+    "label": "Temperature History (°C)",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "50",
+    "removeOlder": "30",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 780,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a06cf07c5a090090",
+    "type": "ui_chart",
+    "z": "1195c39fdefb912d",
+    "name": "Humidity History",
+    "group": "f0c0500000000002",
+    "order": 3,
+    "width": 12,
+    "height": 4,
+    "label": "Humidity History (%)",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "30",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 770,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "77d5414565e73a72",
+    "type": "ui_template",
+    "z": "1195c39fdefb912d",
+    "group": "f0c0500000000001",
+    "name": "Air Quality Card",
+    "order": 1,
+    "width": 12,
+    "height": 2,
+    "format": "<div ng-style=\"{'background-color': msg.color || '#64748b'}\" style=\"padding: 16px;\n            border-radius: 12px;\n            text-align: center;\n            color: white;\">\n\n    <div style=\"font-size: 14px;\">\n        AIR QUALITY STATUS\n    </div>\n\n    <div style=\"font-size: 22px;\n                font-weight: bold;\n                margin-top: 8px;\">\n        {{msg.payload || 'Waiting for data'}}\n    </div>\n\n</div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 980,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ecfdb84d1e73b383",
+    "type": "function",
+    "z": "1195c39fdefb912d",
+    "name": "Extract Distance",
+    "func": "msg.payload = msg.payload.distance_cm;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 500,
+    "y": 760,
+    "wires": [
+      [
+        "f88d79aa909cf25e"
+      ]
+    ]
+  },
+  {
+    "id": "f88d79aa909cf25e",
+    "type": "ui_gauge",
+    "z": "1195c39fdefb912d",
+    "name": "Distance Gauge",
+    "group": "e0a5e5f1d9444cac",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Posture Distance",
+    "label": "cm",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "150",
+    "colors": [
+      "#ff8c82",
+      "#b1dd8c",
+      "#b1dd8c"
+    ],
+    "seg1": "30",
+    "seg2": "100",
+    "diff": false,
+    "className": "",
+    "x": 800,
+    "y": 760,
+    "wires": []
+  },
+  {
+    "id": "065164214d90601f",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-dashboard": "3.6.6"
+    }
+  },
+  {
+    "id": "f0c0500000000001",
+    "type": "ui_group",
+    "tab": "b9ccb62d482b8378",
+    "disp": true,
+    "collapse": false,
+    "className": "",
+    "name": "Air Quality Alert",
+    "width": 12,
+    "order": 2
+  },
+  {
+    "id": "f0c0500000000002",
+    "type": "ui_group",
+    "tab": "b9ccb62d482b8378",
+    "disp": true,
+    "collapse": false,
+    "className": "",
+    "name": "Historical Trends",
+    "width": 12,
+    "order": 5
+  }
+]

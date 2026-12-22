@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+__pycache__/
+.local-broker/
+wifi_config.py
+local_mqtt_config.py
+data/
+.env

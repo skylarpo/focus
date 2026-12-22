@@ -29,6 +29,5 @@ broker=/opt/homebrew/sbin/mosquitto
 "$broker" -c "$dir/mosquitto.conf" --test-config
 echo "僅供私人網路測試，未加密。Host $ip  Port 1883  帳號 focusguard"
 if [[ "${1:-}" == "--check" ]]; then exit 0; fi
-echo "密碼 $password"
 echo "保持此視窗開啟，Control+C 停止"
 exec "$broker" -c "$dir/mosquitto.conf" -v
